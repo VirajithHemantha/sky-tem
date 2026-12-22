@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kavindu weds Senuli</title>
+<meta name="description" content="You are invited to the wedding of Kavindu and Senuli. Scroll to take the drive.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071531">
+<meta property="og:title" content="Kavindu weds Senuli">
+<meta property="og:description" content="You are invited. Scroll to take the drive.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/coast.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/Radiant%20Sunrise%20Over%20Cloudbanks.png">
+<link rel="preload" as="image" href="assets/Illuminated%20Colombo%20Luxury%20Hotel%20Panorama.png">
+<link rel="preload" as="image" href="assets/Vintage%20Wedding%20Car%20with%20Romantic%20Couple.png">
+<link rel="stylesheet" href="css/style.css">
+<script>history.scrollRestoration = 'manual'; document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');</script>
+</head>
+<body>
+
+<div class="probe" aria-hidden="true"></div>
+<button class="music" id="music" type="button" aria-label="Play music" aria-pressed="false" hidden></button>
+
+<main>
+
+  <!-- 1. Sunset. The car drives up the road to the palace gate. -->
+  <section class="stage stage--drive" id="hero" aria-label="Invitation">
+    <div class="pin">
+      <div class="scene" data-time="dusk">
+        <div class="sky"></div>
+        <canvas class="ground" aria-hidden="true"></canvas>
+        <img class="palace" src="assets/Illuminated%20Colombo%20Luxury%20Hotel%20Panorama.png" alt="" decoding="async">
+        <div class="flare" aria-hidden="true"></div>
+        <div class="lanterns" aria-hidden="true"></div>
+        <div class="car car--rear" role="img" aria-label="A vintage cream car carrying the bride and groom">
+          <i class="car__shadow"></i>
+          <div class="car__body">
+            <img src="assets/Vintage%20Wedding%20Car%20with%20Romantic%20Couple.png" alt="" decoding="async">
+            <span class="plate plate--rear" data-plate></span>
+            <i class="lamp lamp--tail lamp--l"></i><i class="lamp lamp--tail lamp--r"></i>
+          </div>
+          <i class="puff"></i><i class="puff"></i><i class="puff"></i>
+        </div>
+      </div>
+      <div class="hero__words">
+        <p class="hero__to" id="heroTo" hidden></p>
+        <h1 class="hero__names">
+          <span class="hero__name" data-t="one"></span>
+          <span class="hero__weds" data-t="joiner"></span>
+          <span class="hero__name" data-t="two"></span>
+        </h1>
+      </div>
+      <p class="cue" id="cue"><span>Scroll to drive</span><i></i></p>
+    </div>
+  </section>
+
+  <section id="blessing" class="panel panel--first">
+  <div class="letter" data-rise>
+    <p class="eyebrow">The wedding invitation</p>
+    <div class="lotus" aria-hidden="true"><svg width="86" viewBox="0 0 108 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M54 41Q36 24 54 2Q72 24 54 41M54 41Q33 39 26 14Q49 17 54 41Q59 17 82 14Q75 39 54 41M54 41Q32 46 10 29L32 30M54 41Q76 46 98 29L76 30"/></svg></div>
+    <p class="hosts" data-t="b.hosts"></p><em>together with</em><p class="hosts" data-t="b.parents"></p>
+    <p>invite you to celebrate the marriage<br>of their children</p>
+    <h2><span data-t="one"></span><i>&amp;</i><span data-t="two"></span></h2>
+    <p class="eyebrow">Sunday &middot; 7 March 2027</p>
+    <p>Galle Face Hotel &middot; Colombo, Sri Lanka</p>
+  </div>
+</section>
+<section class="save">
+  <div data-rise>
+    <p class="eyebrow">Counting down to</p><h2>Our wedding day</h2>
+    <div id="earlyClock" class="timer" role="timer"></div>
+    <a class="pill" download="Kavindu-Senuli.ics" href="wedding.ics">Save to calendar</a>
+  </div>
+</section>
+<section class="schedule">
+  <p data-rise class="eyebrow">Sunday &middot; 7 March 2027</p>
+  <h2 data-rise>The celebration</h2>
+  <ol id="events"></ol>
+</section>
+<!-- 3. Side on: the wheels turn with your scroll, along the line where two colours meet -->
+  <section class="stage stage--route" id="route">
+    <div class="pin panel panel--first">
+      <div class="wrap wrap--center route__words">
+        <p class="eyebrow">The venue</p>
+<h2>Galle Face Hotel</h2><p>2 Galle Road, Colombo 03, Sri Lanka</p>
+<a class="pill" id="routeRing" target="_blank" rel="noopener">Get directions &#8599;</a>
+</div>
+<div class="kerb panel--second" aria-hidden="true"></div>
+      <i class="trail" aria-hidden="true"></i>
+      <div class="car car--side" role="img" aria-label="The car driving past with the couple inside">
+        <i class="car__shadow"></i>
+        <div class="car__body">
+          <img src="assets/Vintage%20Wedding%20Car%20with%20Bride%20and%20Groom.png" alt="" loading="lazy" decoding="async">
+          <div class="wheel wheel--r"><img src="assets/wheel-r.webp" alt=""><img class="wheel__blur" src="assets/wheel-r-blur.webp" alt=""></div>
+          <div class="wheel wheel--f"><img src="assets/wheel-f.webp" alt=""><img class="wheel__blur" src="assets/wheel-f-blur.webp" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="meet">
+  <div data-rise><p class="eyebrow">A note from us</p>
+  <h2>By the sea<br>in Colombo</h2>
+  <p>When we picture our wedding evening, we see the sun setting over Galle Face and the people we love gathered around us. We hope you&rsquo;ll be there to share the first dance and stay for the last song.</p>
+  <p class="signature">Kavindu &amp; Senuli</p></div>
+</section>
+<!-- 5. Head on: the car comes at you and stops on the next colour -->
+  <section class="stage stage--rsvp" id="rsvp">
+    <div class="pin panel panel--second">
+      <div class="wrap wrap--center rsvp__words">
+        <p class="eyebrow">Kindly reply by 14 February 2027</p>
+<h2>Will you join us?</h2><p>We would love to celebrate with you.</p>
+<button class="pill" id="reply">RSVP</button>
+</div>
+<div class="kerb panel--third" aria-hidden="true"></div>
+      <div class="car car--front" role="img" aria-label="The car driving towards you">
+        <i class="car__shadow"></i>
+        <div class="car__body">
+          <img src="assets/Vintage%20Cream%20Luxury%20Car%20with%20Floral%20Hood%20Arrangement.png" alt="" loading="lazy" decoding="async">
+          <span class="plate plate--front" data-plate></span>
+          <i class="lamp lamp--head lamp--l"></i><i class="lamp lamp--head lamp--r"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="know" class="schedule">
+<p class="eyebrow">Before you arrive</p><h2>Guest details</h2>
+<details><summary>What should I wear?</summary>Traditional Sri Lankan attire or evening wear is welcome. Light fabrics are a good choice for the seaside terrace.</details>
+<details><summary>When should I arrive?</summary>Welcome drinks begin at 6 pm. Please be seated ten minutes before the Poruwa ceremony at 6.30 pm.</details>
+<details><summary>How do I share dietary needs?</summary>Include any allergies or dietary preferences in your RSVP note, along with the names of the guests they apply to.</details>
+<details><summary>Where can I stay?</summary>For a short journey to the venue, look for accommodation around Galle Face or Kollupitiya in Colombo.</details>
+</section>
+<dialog id="response" data-lenis-prevent>
+<form id="rsvpForm">
+<button type="button" aria-label="Close" id="close">&times;</button>
+<p class="eyebrow">Kavindu &amp; Senuli</p><h2>RSVP</h2>
+<label>Your name<input name="guest" required pattern=".*\S.*" autocomplete="name" maxlength="80"></label>
+<label>Will you attend?<select name="attendance" required><option value="">Choose a reply</option><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select></label>
+<label id="party">Number of guests, including you<input name="people" type="number" min="1" max="20" value="1" required></label>
+<label>Wishes or dietary needs<textarea name="note" rows="3" maxlength="600"></textarea></label>
+<button class="pill">Continue to WhatsApp</button>
+<small id="hint">Choose the couple&rsquo;s chat and send your reply in WhatsApp.</small>
+</form></dialog>
+<!-- 7. Night. The car comes home with its lights on. -->
+  <section class="stage stage--home" id="finale">
+    <div class="pin">
+      <div class="scene" data-time="night">
+        <div class="sky"></div>
+        <canvas class="ground" aria-hidden="true"></canvas>
+        <img class="palace" src="assets/Colombo%20Lotus%20Tower%20Hotel%20Nightscape.png" alt="" loading="lazy" decoding="async">
+        <div class="lanterns" aria-hidden="true"></div>
+        <i class="pool" aria-hidden="true"></i>
+        <div class="car car--night" role="img" aria-label="The car arriving at night with its headlights on">
+          <i class="car__shadow"></i>
+          <div class="car__body">
+            <img src="assets/Vintage%20Cream%20Luxury%20Car%20with%20Floral%20Hood%20Arrangement.png" alt="" loading="lazy" decoding="async">
+            
+            <span class="plate plate--front" data-plate></span>
+            <i class="lamp lamp--beam lamp--l"></i><i class="lamp lamp--beam lamp--r"></i>
+          </div>
+        </div>
+      </div>
+      <div class="count" id="count">
+        <h2 class="count__title" data-t="count.title"></h2>
+        <p class="count__clock" id="clock" role="timer" aria-live="off"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="script" data-t="signoff"></p>
+  <a href="#hero">Replay the journey &uarr;</a></footer>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/ground.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

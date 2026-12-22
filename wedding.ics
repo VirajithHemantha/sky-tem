@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kavindu and Senuli//Wedding//EN
+BEGIN:VEVENT
+UID:kavindu-senuli-20270307@wedding.local
+DTSTAMP:20261223T000000Z
+DTSTART:20270307T123000Z
+DTEND:20270307T173000Z
+SUMMARY:Kavindu and Senuli's wedding
+LOCATION:Galle Face Hotel\, Colombo\, Sri Lanka
+DESCRIPTION:Welcome drinks at 6 pm. Poruwa ceremony at 6.30 pm.
+END:VEVENT
+END:VCALENDAR
