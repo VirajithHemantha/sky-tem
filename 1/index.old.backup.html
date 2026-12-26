@@ -1,0 +1,172 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adelaide &amp; Leopold · 5 June 2027</title>
+<link rel="icon" href="media/lazo-1.webp">
+<style>
+@font-face{font-family:Letter;src:url(media/regular.woff2)}
+@font-face{font-family:Letter;font-style:italic;src:url(media/garamond.woff2)}
+@font-face{font-family:Caps;src:url(media/sc.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#dcdacf;color:#434838;text-align:center;font:20px/1.35 Letter,serif}
+main,#cover{width:min(100%,510px);margin:auto;background:#f5f1e7;box-shadow:0 0 50px #37341e26}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none;padding:0}
+#cover{position:relative;height:100dvh;display:block;background:#efece2 url(media/cerrada.webp) center/100% 100% no-repeat}
+[hidden]{display:none!important}
+#seal{position:absolute;inset:57% 0 auto;font:italic clamp(20px,3.4dvh,34px) Letter;text-shadow:0 0 6px ivory}
+#seal strong{display:block;font:6dvh Caps;margin:1dvh}
+#seal small{font:1.7dvh Caps;letter-spacing:.25em}
+video,img{width:100%;display:block}
+#opening{position:absolute;inset:0;height:100%;object-fit:fill}
+section{padding:36px 8%;overflow:hidden}
+section:nth-of-type(even){background:#e5e6d8}
+h1,h2,h3,p{margin:14px 0;font-weight:400}
+h1{font:clamp(38px,11vw,56px)/1 Caps;letter-spacing:.05em}
+h2{font:italic 42px Letter}
+h3,b,time{font:25px Caps}
+i{font:italic 26px Letter}
+.icon{width:38%;max-height:170px;object-fit:contain;margin:20px auto}
+#scene{margin-bottom:-22%;mask-image:linear-gradient(black 75%,transparent)}
+#intro{position:relative}
+#timer{display:flex;justify-content:space-around;margin:22px auto}
+#timer b{display:block;font-size:32px}
+#portrait{width:90%;margin:auto;border-radius:50%;overflow:hidden;touch-action:pan-y}
+#portrait img{aspect-ratio:1;object-fit:cover;filter:blur(15px);transition:filter 1s}
+#portrait.open img{filter:none}
+details{text-align:left;border-bottom:1px solid #85897266;padding:15px 0}
+summary{font:22px Caps}
+.action{display:inline-block;background:#59634c;color:white;padding:10px 25px;font:19px Caps;text-decoration:none}
+label{display:block;text-align:left;margin:16px 0}
+input,select,textarea{display:block;width:100%;padding:8px;background:#fff9;border:1px solid #aaa996}
+small{display:block;margin:12px}
+#card{background:url(media/tarjeta.webp) center/contain no-repeat;width:75%;aspect-ratio:.7;font:35px Caps;padding-bottom:35%}
+#day p{padding:13px 0;border-bottom:1px solid #aaa7}
+#day time{display:block;font-size:32px}
+#day img{display:inline-block;width:23%}
+</style>
+<button id="cover" aria-label="Open invitation">
+<span id="seal">You are invited<strong>A <i>&amp;</i> L</strong><small>TAP TO OPEN</small></span>
+<video id="opening" playsinline muted hidden preload="auto" src="media/apertura.mp4"></video>
+</button>
+<main hidden>
+<video id="scene" muted playsinline loop poster="media/portada.webp" src="media/escena.mp4"></video>
+<section id="intro">
+<i>Together with their families</i>
+<h1>Adelaide<br><i>and</i><br>Leopold</h1>
+<p>invite you to celebrate their wedding</p>
+<h3>Saturday · 5 June 2027<br>Provence · France</h3>
+<p>Come and spend a summer evening with us at the Château de Lisserine, an old palace among the fields of Provence: a ceremony in the courtyard at sunset, dinner in the orangery and dancing in the gallery until late.</p>
+<i>Adelaide &amp; Leopold</i>
+<img class="icon" src="media/lazo-1.webp" alt="">
+</section>
+<img src="media/banda-baranda.webp" alt="">
+<section><h2>The countdown</h2><b>05 · 06 · 2027</b>
+<p>Until we say yes in the courtyard</p><div id="timer"></div>
+<p>Rub the window to see us</p>
+<button id="portrait" aria-label="Reveal our photograph"><img src="media/photo.webp" alt="Adelaide and Leopold"></button>
+<p><em>Among the roses, the summer before the question</em></p></section>
+<img src="media/banda-seto.webp" alt="">
+<section><h2>Our story</h2>
+<p>We met in a library in Paris, reaching for the same old book of garden plans. Seven summers later we are walking down the garden of a palace together.</p>
+<img class="icon" src="media/anillo-rosas.webp" alt="">
+<details open><summary>2020 · The same book</summary>Two hands on one book of rose gardens, and neither of us let go.</details>
+<details><summary>2023 · A flat with a balcony</summary>Three rooms in Lyon, a balcony of white roses and far too many books.</details>
+<details><summary>2026 · A question among the roses</summary>Under an arch of white roses, Leopold asked and Adelaide said yes.</details></section>
+<img src="media/escalinata.webp" alt="">
+<section id="day"><h2>The day</h2>
+<img src="media/medallon-1.webp" alt=""><img src="media/medallon-2.webp" alt=""><img src="media/medallon-3.webp" alt=""><img src="media/medallon-4.webp" alt="">
+<p><time>17:30</time>Welcome drinks<br><em>The rose garden</em></p>
+<p><time>18:00</time>Ceremony<br><em>The courtyard of honour</em><br>Please be seated by 17:50.</p>
+<p><time>19:00</time>Cocktails at sunset<br><em>The terrace over the parterre</em></p>
+<p><time>20:30</time>Dinner<br><em>The orangery</em></p>
+<p><time>23:00</time>Dancing<br><em>The gallery of windows</em></p></section>
+<section><h2>The venue</h2><i>Ceremony &amp; celebration</i>
+<button id="venue" aria-label="Switch between day and night"><img src="media/lugar-dia.webp" alt="Château de Lisserine"></button>
+<h3>Château de Lisserine</h3>at 17:30 · Provence, France
+<p>An old palace with a French garden among the fields of Provence, an hour from Marseille. The paths are gravel. Flat shoes are a good idea.</p>
+<a class="action" href="https://www.google.com/maps/search/?api=1&query=Provence+France" target="_blank" rel="noopener">View map</a>
+<img class="icon" src="media/palomar.webp" alt="">
+<h2>Getting there</h2>
+<details><summary>Flights</summary>Marseille airport (MRS) is about an hour from the château.</details>
+<details><summary>The wedding coaches</summary>Coaches leave the Old Port of Marseille at 16:15 and bring everyone home after the party.</details>
+<details><summary>By car</summary>There is parking by the gates. The last stretch is an avenue of plane trees, so drive slowly.</details>
+<h2>Where to stay</h2>
+<h3>Le Mas des Roses</h3>A small hotel among the lavender fields, ten minutes from the château, with a garden of its own.
+<p>Booking code · ADELEO27</p><button class="action" id="copy">Copy</button>
+<h3>Hôtel du Vieux Moulin</h3>A family hotel in the village below, close to where the coaches stop.</section>
+<section><img src="media/biombo.webp" class="icon" alt=""><h2>Dress code</h2><b>Black tie optional</b>
+<p>Long dresses and dark suits are very welcome. Block heels are kinder than stilettos on the gravel.</p>
+<h2>The menu</h2><i>Dinner in the orangery</i>
+<h3>To start</h3>Chilled asparagus velouté with crème fraîche
+<h3>Main course</h3>Lamb with thyme, ratatouille and new potatoes<br>or a risotto of spring vegetables
+<h3>Dessert</h3>Lavender crème brûlée with summer berries
+<p>Tell us about any allergies or diets in your reply.</p>
+<img class="icon" src="media/cofre.webp" alt=""><h2>Gifts</h2>Having you with us in Provence is the best gift.
+</section>
+<section><h2>Questions</h2>
+<details><summary>Can I bring a plus one?</summary>Your invitation shows the names we have reserved seats for.</details>
+<details><summary>Are children welcome?</summary>We love your little ones, but this will be an evening for grown-ups.</details>
+<details><summary>What will the weather be like?</summary>June is warm, around 28 °C, and cooler at night. Bring a light layer for the evening.</details>
+<details><summary>Is the ceremony outdoors?</summary>Yes, in the courtyard of honour. If it rains, we move into the gallery.</details></section>
+<section><h2>RSVP</h2>Kindly reply by 30 April 2027
+<button id="card" aria-label="Open RSVP card" aria-expanded="false">A &amp; L</button>
+<form hidden><i>We would love to know if you can join us.</i>
+<label>Full name<input required autocomplete="name"></label>
+<label>Will you join us?<select id="answer"><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
+<label id="guests">Number of guests<input type="number" min="1" max="6" value="1" required></label>
+<label>Allergies or a note for us<textarea></textarea></label>
+<button class="action">Send reply</button></form>
+<small aria-live="polite" id="notice">This is a demo. Replies are not sent.</small>
+<img class="icon" src="media/tintero.webp" alt="">
+<i>With love</i><h2>Adelaide &amp; Leopold</h2>#AdelaideAndLeopold</section>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const cover=el('cover'), video=el('opening'), form=document.querySelector('form')
+function enter(){
+ cover.hidden=true
+ document.querySelector('main').hidden=false
+ el('scene').play().catch(()=>{})
+ window.scrollTo(0,0)
+}
+cover.onclick=()=>{
+ if(!video.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches) return enter()
+ video.hidden=false
+ video.onended=enter
+ video.play().catch(enter)
+}
+function tick(){
+ const s=Math.max(0,Math.floor((Date.parse('2027-06-05T18:00:00+02:00')-Date.now())/1000))
+ el('timer').innerHTML=['Days','Hours','Minutes','Seconds'].map((unit,i)=>{
+ const value=Math.floor(s/[86400,3600,60,1][i])%[Infinity,24,60,60][i]
+ return '<div><b>'+String(value).padStart(2,'0')+'</b>'+unit+'</div>'
+ }).join('')
+}
+tick()
+setInterval(tick,1000)
+el('portrait').onclick=el('portrait').onpointerdown=()=>el('portrait').classList.add('open')
+el('venue').onclick=()=>{
+ const img=el('venue').firstElementChild
+ img.src=img.src.includes('dia.webp')?'media/lugar-noche.webp':'media/lugar-dia.webp'
+}
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText('ADELEO27');el('copy').textContent='Copied'}
+ catch{el('copy').textContent='Select code above to copy'}
+}
+el('card').onclick=()=>{
+ form.hidden=false
+ el('card').hidden=true
+ form.scrollIntoView({block:'center',behavior:'smooth'})
+}
+el('answer').onchange=()=>{
+ el('guests').hidden=el('guests').firstElementChild.disabled=!!el('answer').selectedIndex
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ el('notice').textContent='Thank you! This demo did not send or save your reply.'
+}
+</script>
+</html>

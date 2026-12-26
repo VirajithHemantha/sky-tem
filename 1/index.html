@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasun & Nethmi · Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Noto+Serif+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6b1420;--deep:#3d0a12;--gold:#c9a24a;--gold2:#e8cf8a;--ivory:#fbf6ec;--text:#3a2a22}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,sans-serif;font-weight:300;color:var(--text);background:var(--ivory);overflow-x:hidden}
+.si{font-family:'Noto Serif Sinhala',serif}
+.script{font-family:'Great Vibes',cursive}
+.serif{font-family:'Cormorant Garamond',serif}
+h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);color:var(--maroon);letter-spacing:.04em}
+.eyebrow{text-transform:uppercase;letter-spacing:.35em;font-size:.72rem;color:var(--gold);font-weight:500}
+section{padding:90px 22px;text-align:center;position:relative}
+.wrap{max-width:900px;margin:0 auto}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto;color:var(--gold)}
+.divider:before,.divider:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* Opening cover */
+#cover{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,var(--maroon),var(--deep));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold2);transition:opacity 1s,visibility 1s;text-align:center;padding:20px}
+#cover.hide{opacity:0;visibility:hidden}
+#cover .script{font-size:clamp(3rem,10vw,5rem);margin:18px 0 6px}
+#cover button{margin-top:34px;background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:14px 38px;letter-spacing:.3em;text-transform:uppercase;font-family:Jost;font-size:.75rem;cursor:pointer;transition:.3s}
+#cover button:hover{background:var(--gold);color:var(--deep)}
+.frame{position:absolute;inset:18px;border:1px solid rgba(201,162,74,.45);pointer-events:none}
+.frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,74,.2)}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:
+ linear-gradient(rgba(61,10,18,.55),rgba(61,10,18,.75)),url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&q=70') center/cover;color:#fff}
+#hero .names{font-size:clamp(3.4rem,12vw,7rem);color:var(--gold2);line-height:1.1;margin:14px 0}
+#hero .date{font-family:'Cormorant Garamond';font-size:1.4rem;letter-spacing:.3em}
+#hero .si{color:var(--gold2);font-size:1.05rem;margin-bottom:6px}
+.scroll{position:absolute;bottom:28px;font-size:.7rem;letter-spacing:.3em;color:var(--gold2);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* Intro */
+.blessing{font-family:'Cormorant Garamond';font-style:italic;font-size:1.35rem;line-height:1.8;max-width:640px;margin:0 auto}
+.parents{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:40px}
+.parents p{font-family:'Cormorant Garamond';font-size:1.15rem;line-height:1.6}
+.parents .amp{font-family:'Great Vibes';font-size:3rem;color:var(--gold)}
+
+/* Countdown */
+#count{background:var(--maroon);color:var(--gold2)}
+#count h2{color:var(--gold2)}
+.timer{display:flex;justify-content:center;gap:clamp(12px,4vw,40px);margin-top:30px}
+.timer div{border:1px solid rgba(232,207,138,.4);padding:18px 10px;min-width:78px}
+.timer b{display:block;font-family:'Cormorant Garamond';font-size:clamp(2rem,6vw,3rem);font-weight:400}
+.timer span{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase}
+
+/* Events */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:40px}
+.card{background:#fff;border:1px solid #ecdcb8;padding:40px 26px;position:relative}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid #f3e7cc;pointer-events:none}
+.card h3{font-family:'Cormorant Garamond';font-size:1.7rem;color:var(--maroon);font-weight:600;margin:12px 0 4px}
+.card .si{color:var(--gold);font-size:.95rem}
+.card p{line-height:1.8;margin-top:12px}
+.nekath{display:inline-block;margin-top:14px;background:var(--ivory);border:1px dashed var(--gold);padding:8px 16px;font-size:.85rem}
+.btn{display:inline-block;margin-top:20px;border:1px solid var(--maroon);color:var(--maroon);padding:11px 26px;text-decoration:none;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;transition:.3s;background:none;cursor:pointer;font-family:Jost}
+.btn:hover{background:var(--maroon);color:#fff}
+
+/* Timeline */
+#schedule{background:#f5ecd9}
+.tl{max-width:560px;margin:40px auto 0;text-align:left;border-left:1px solid var(--gold);padding-left:30px}
+.tl li{list-style:none;position:relative;padding-bottom:28px}
+.tl li:before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.tl time{font-family:'Cormorant Garamond';font-size:1.25rem;color:var(--maroon);font-weight:600}
+.tl p{font-size:.95rem;line-height:1.6}
+
+/* Dress */
+.swatches{display:flex;justify-content:center;gap:14px;margin:24px 0}
+.swatches i{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ddd}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}
+.gallery div{aspect-ratio:3/4;background-size:cover;background-position:center;filter:saturate(.9)}
+.gallery div:nth-child(2){aspect-ratio:auto;grid-row:span 2}
+
+/* RSVP */
+#rsvp{background:linear-gradient(rgba(61,10,18,.9),rgba(61,10,18,.92)),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=60') center/cover;color:var(--ivory)}
+#rsvp h2{color:var(--gold2)}
+form{max-width:460px;margin:30px auto 0;display:grid;gap:14px;text-align:left}
+input,select,textarea{width:100%;padding:13px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(232,207,138,.4);color:#fff;font-family:Jost;font-size:.95rem}
+select option{color:#000}
+form .btn{border-color:var(--gold);color:var(--gold2);justify-self:center}
+form .btn:hover{background:var(--gold);color:var(--deep)}
+
+footer{background:var(--deep);color:var(--gold2);text-align:center;padding:50px 20px}
+footer .script{font-size:2.6rem}
+
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.in{opacity:1;transform:none}
+#music{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold2);cursor:pointer;font-size:1.1rem}
+@media(max-width:600px){.parents{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="frame"></div>
+  <svg width="70" height="70" viewBox="0 0 100 100" fill="none" stroke="#c9a24a" stroke-width="2">
+    <path d="M50 20c-8 12-8 26 0 38 8-12 8-26 0-38z"/><path d="M50 58c-14-4-26-14-30-28 14 2 24 12 30 28z"/>
+    <path d="M50 58c14-4 26-14 30-28-14 2-24 12-30 28z"/><path d="M28 70h44M34 78h32M42 86h16"/>
+  </svg>
+  <p class="si">ශුභ විවාහ මංගල්‍යය</p>
+  <div class="script">Kasun & Nethmi</div>
+  <p class="eyebrow" style="color:var(--gold2)">You are warmly invited</p>
+  <button onclick="openInvite()">Open Invitation</button>
+</div>
+
+<section id="hero">
+  <p class="si">ආයුබෝවන්</p>
+  <p class="eyebrow" style="color:var(--gold2)">Together with their families</p>
+  <h1 class="names script">Kasun <span style="font-size:.6em">&</span> Nethmi</h1>
+  <p class="date">14 · 02 · 2027</p>
+  <p class="serif" style="margin-top:10px;font-style:italic;font-size:1.15rem">Cinnamon Grand · Colombo, Sri Lanka</p>
+  <div class="scroll">SCROLL ↓</div>
+</section>
+
+<section id="intro"><div class="wrap reveal">
+  <p class="eyebrow">With the blessings of the Triple Gem</p>
+  <div class="divider">✦</div>
+  <p class="blessing">With great joy, we request the pleasure of your company and blessings as our children are united in marriage on the auspicious day chosen for them.</p>
+  <div class="parents">
+    <p><b>Mr. & Mrs. Sunil Perera</b><br>of Kandy<br><i>son</i><br><span class="serif" style="font-size:1.5rem;color:var(--maroon)">Kasun Perera</span></p>
+    <span class="amp">&</span>
+    <p><b>Mr. & Mrs. Ranjith Fernando</b><br>of Negombo<br><i>daughter</i><br><span class="serif" style="font-size:1.5rem;color:var(--maroon)">Nethmi Fernando</span></p>
+  </div>
+</div></section>
+
+<section id="count"><div class="wrap reveal">
+  <p class="eyebrow">Counting down to the Nekath</p>
+  <h2>The Auspicious Day</h2>
+  <div class="timer">
+    <div><b id="d">0</b><span>Days</span></div>
+    <div><b id="h">0</b><span>Hours</span></div>
+    <div><b id="m">0</b><span>Mins</span></div>
+    <div><b id="s">0</b><span>Secs</span></div>
+  </div>
+</div></section>
+
+<section id="events"><div class="wrap">
+  <p class="eyebrow reveal">Celebrations</p>
+  <h2 class="reveal">Wedding Events</h2>
+  <div class="cards">
+    <div class="card reveal">
+      <p class="eyebrow">Sunday · 14 Feb 2027</p>
+      <h3>Poruwa Ceremony</h3>
+      <p class="si">පෝරුව චාරිත්‍රය</p>
+      <p>Traditional Kandyan ceremony with Jayamangala Gatha, Ashtaka and the tying of the fingers.</p>
+      <span class="nekath">Nekath time · 9.42 a.m.</span><br>
+      <a class="btn" target="_blank" href="https://maps.google.com/?q=Cinnamon+Grand+Colombo">View Map</a>
+    </div>
+    <div class="card reveal">
+      <p class="eyebrow">Sunday · 14 Feb 2027</p>
+      <h3>Wedding Reception</h3>
+      <p class="si">විවාහ උත්සවය</p>
+      <p>Lunch, music and celebrations at the Grand Ballroom, Cinnamon Grand, 77 Galle Road, Colombo 03.</p>
+      <span class="nekath">11.30 a.m. – 4.00 p.m.</span><br>
+      <a class="btn" target="_blank" href="https://maps.google.com/?q=Cinnamon+Grand+Colombo">View Map</a>
+    </div>
+    <div class="card reveal">
+      <p class="eyebrow">Saturday · 20 Feb 2027</p>
+      <h3>Homecoming</h3>
+      <p class="si">ගෙදර ඒම</p>
+      <p>An evening dinner celebration at Earl's Regency, Kandy, hosted by the groom's family.</p>
+      <span class="nekath">7.00 p.m. onwards</span><br>
+      <a class="btn" target="_blank" href="https://maps.google.com/?q=Earls+Regency+Kandy">View Map</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="schedule"><div class="wrap">
+  <p class="eyebrow reveal">The Day</p>
+  <h2 class="reveal">Order of Ceremony</h2>
+  <ul class="tl reveal">
+    <li><time>8.30 a.m.</time><p>Guest arrival & welcome drink</p></li>
+    <li><time>9.15 a.m.</time><p>Bride & groom welcomed with Kandyan drummers and dancers</p></li>
+    <li><time>9.42 a.m.</time><p>Ascending the Poruwa at the auspicious time</p></li>
+    <li><time>10.15 a.m.</time><p>Jayamangala Gatha & lighting of the traditional oil lamp</p></li>
+    <li><time>11.30 a.m.</time><p>Cake cutting & wedding lunch</p></li>
+    <li><time>3.30 p.m.</time><p>Going-away of the couple</p></li>
+  </ul>
+</div></section>
+
+<section id="dress"><div class="wrap reveal">
+  <p class="eyebrow">Attire</p>
+  <h2>Dress Code</h2>
+  <div class="divider">✦</div>
+  <p class="serif" style="font-size:1.3rem;font-style:italic">Traditional or formal — sarees, osariya, national dress or suits</p>
+  <div class="swatches"><i style="background:#6b1420"></i><i style="background:#c9a24a"></i><i style="background:#fbf6ec"></i><i style="background:#2f5d50"></i></div>
+  <p style="font-size:.9rem">Kindly avoid wearing white or black.</p>
+</div></section>
+
+<section id="gallery" style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow reveal">Moments</p>
+  <h2 class="reveal">Our Story</h2>
+  <div class="gallery reveal">
+    <div style="background-image:url('https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=60')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=60')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=60')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=60')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=60')"></div>
+  </div>
+</div></section>
+
+<section id="rsvp"><div class="wrap reveal">
+  <p class="eyebrow">Kindly reply by 31 January 2027</p>
+  <h2>RSVP</h2>
+  <form onsubmit="return sendRsvp(event)">
+    <input id="rn" placeholder="Your name" required>
+    <select id="ra"><option>Joyfully attending</option><option>Regretfully unable to attend</option></select>
+    <input id="rg" type="number" min="1" max="10" value="1" placeholder="Number of guests">
+    <textarea id="rm" rows="3" placeholder="Wishes for the couple"></textarea>
+    <button class="btn">Send via WhatsApp</button>
+  </form>
+</div></section>
+
+<footer>
+  <p class="si">ඔබගේ ආශිර්වාදය අපට මහත් සතුටකි</p>
+  <div class="script">Kasun & Nethmi</div>
+  <p class="eyebrow" style="color:var(--gold)">14 February 2027 · Colombo</p>
+  <p style="margin-top:14px;font-size:.85rem">Contact: +94 77 123 4567 · +94 71 765 4321</p>
+</footer>
+
+<button id="music" title="Music" onclick="toggleMusic()">♪</button>
+<audio id="audio" loop src=""></audio>
+
+<script>
+const WEDDING=new Date('2027-02-14T09:42:00+05:30');
+const WHATSAPP='94771234567';
+function openInvite(){document.getElementById('cover').classList.add('hide');document.body.style.overflow='';}
+document.body.style.overflow='hidden';
+function tick(){let t=Math.max(0,WEDDING-new Date());
+ d.textContent=Math.floor(t/864e5);h.textContent=Math.floor(t/36e5%24);m.textContent=Math.floor(t/6e4%60);s.textContent=Math.floor(t/1e3%60);}
+tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function sendRsvp(e){e.preventDefault();
+ const msg=`RSVP – Kasun & Nethmi Wedding\nName: ${rn.value}\n${ra.value}\nGuests: ${rg.value}\nMessage: ${rm.value}`;
+ window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');return false;}
+function toggleMusic(){const a=document.getElementById('audio');if(!a.src||a.src===location.href){alert('Add a music file path to the <audio> tag.');return;}a.paused?a.play():a.pause();}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dhanuka &amp; Ama | 27 March 2027</title>
+<meta name="theme-color" content="#0b2a5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2a5c'/><path d='M16 4l2.4 9.5L28 19v2.4l-9.6-3-.6 6 2.7 2v1.8L16 27l-4.500 1.200v-1.800l2.700-2-.6-6-9.600 3V19l9.600-5.500z' fill='%23ffe2ab'/></svg>">
+<link rel="preload" as="image" href="frames/flight-0.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/font-2.woff2">
+<link rel="stylesheet" href="flight.css?v=11">
+</head><body class="boarding">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="jet" d="M13 0 4-1.700-3-11h-3L-2-1.700h-7L-12-5h-2l1.500 5L-14 5h2l3-3.300h7L-6 11h3L4 1.700 13 0Z"/>
+</defs></svg>
+
+<div id="sky" aria-hidden="true"><canvas id="ambient" width="27" height="48"></canvas><img src="frames/flight-0.webp" alt=""><img src="frames/flight-1.webp" alt=""><img src="frames/flight-2.webp" alt=""><img src="frames/flight-3.webp" alt=""><img src="frames/flight-4.webp" alt=""><img src="frames/flight-5.webp" alt=""><video id="ride" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video><div class="sunset"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+<!-- 1. In the sky -->
+<section id="start"><div class="scene"><header>
+  <svg class="trail" viewBox="0 0 320 60" aria-hidden="true"><path pathLength="1" d="M6 52C70 58 96 20 160 20S250 44 314 8"/><use href="#jet" class="trail__jet"/></svg>
+  <small>Save the date &middot; 27 March 2027</small>
+  <h1 class="names" aria-label="Dhanuka &amp; Ama"></h1></header>
+  <p class="cue">Scroll to fly<i></i></p>
+</div></section>
+
+<!-- 2. The boarding pass: the stub tears off and becomes the countdown -->
+<section id="date"><div class="scene scene--left">
+  <article class="a pass">
+    <div class="pass__top"><span>Boarding pass</span><svg viewBox="-16 -13 32 26" aria-hidden="true"><use href="#jet"/></svg><span>First class</span></div>
+    <div class="pass__body"><p class="lead">Together with our families</p>
+      <h2>Join us for our wedding</h2>
+      <dl class="fields"><div><dt>Date</dt><dd>Saturday<br>27 March 2027</dd></div><div><dt>Boarding</dt><dd>9:00 AM</dd></div><div><dt>Destination</dt><dd>Colombo</dd></div></dl></div>
+  </article>
+  <article class="b stub"><p class="lead">Time to take-off</p><div id="clock" class="flaps" role="timer"></div></article>
+</div></section>
+
+<!-- 3. The flight path: the jet flies from one moment to the next -->
+<section id="flight"><div class="scene scene--right">
+  <article class="a route"><h2>Our wedding day</h2>
+    <svg id="arc" viewBox="0 0 340 92" aria-hidden="true"><path class="arc__line" d="M16 80Q170-36 324 80"/><path class="arc__flown" id="flown" d="M16 80Q170-36 324 80"/><g id="stops"></g><use href="#jet" id="arcJet"/></svg>
+    <p class="now" id="now" aria-hidden="true"><b></b><span></span></p></article>
+  <article class="b log"><ol id="events"></ol></article>
+</div></section>
+
+<!-- 4. The luggage tag -->
+<section id="approach"><div class="scene scene--left">
+  <article class="a tag"><div class="tag__sway"><i class="tag__cord"></i><div class="tag__card"><div>
+    <p class="lead">Our destination</p><h2>The Kingsbury</h2><p class="where">Colombo 01, Sri Lanka</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Kingsbury+Colombo" target="_blank" rel="noopener">View map &#8599;</a></div>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+      <circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="34"/><text class="stamp__ring"><textPath href="#ring" textLength="262">COLOMBO &#10022; SRI LANKA &#10022; ARRIVED &#10022;</textPath></text>
+      <text x="60" y="55" class="stamp__d">27 MAR</text><text x="60" y="73" class="stamp__d">2027</text></svg>
+  </div></div></article>
+</div></section>
+
+<!-- 5. The jet writes a heart, then asks the question -->
+<section id="landing"><div class="scene scene--right">
+  <article class="a ask">
+    <svg id="heart" viewBox="0 0 340 74" aria-hidden="true"><path id="heartFill" d="M170 64C112 40 124 8 149 8C161 8 169 16 170 25C171 16 179 8 191 8C216 8 228 40 170 64Z"/><path id="heartLine" d="M8 50C60 68 128 72 170 64C112 40 124 8 149 8C161 8 169 16 170 25C171 16 179 8 191 8C216 8 228 40 170 64C212 72 280 66 330 36"/><use href="#jet" id="heartJet"/></svg>
+    <p class="lead">Kindly reply by 22 January</p><h2>Will you join us?</h2><p class="where">We would love to celebrate with you.</p>
+    <div class="ask__row"><button id="reply" class="yes">Joyfully accept</button><button id="decline" class="no">Regretfully decline</button></div></article>
+</div></section>
+
+<!-- 6. Landed -->
+<section id="arrival"><div class="scene"><div class="end"><p>With love,</p><h2 class="names" aria-label="Dhanuka &amp; Ama"></h2><small>27 March 2027</small></div>
+  <p class="credit">Want a beautiful wedding website like this? Create yours with <a target="_blank" rel="noreferrer" href="https://wa.me/94707819074">invitemint</a></p>
+</div></section>
+</main>
+
+<p id="hud" aria-hidden="true"><svg viewBox="-16 -13 32 26"><use href="#jet"/></svg><span></span></p>
+<nav aria-label="Sections"><a href="#start">Home</a><a href="#date">Date</a><a href="#flight">Programme</a><a href="#approach">Venue</a><a href="#landing">RSVP</a></nav>
+<audio id="song" loop preload="none" src="music.mp3"></audio><button id="sound" aria-label="Play music">&#9835;</button>
+
+<!-- The cabin window. Raise the shade and fly out through it. -->
+<div id="cabin">
+  <svg viewBox="0 0 400 711" aria-hidden="true">
+    <defs>
+      <path id="aperture" d="M150 94H246C342 94 357 160 357 295V412C357 556 327 599 237 599H158C61 599 38 545 38 413V295C38 157 59 94 150 94Z"/>
+      <clipPath id="glass"><use href="#aperture"/></clipPath>
+      <mask id="surround" maskUnits="userSpaceOnUse" x="-3000" y="-1000" width="6400" height="3000">
+        <rect x="-3000" y="-1000" width="6400" height="3000" fill="white"/>
+        <use href="#aperture" fill="black" stroke="white" stroke-width="4"/>
+      </mask>
+      <linearGradient id="cabinEdge" x2="0" y2="1">
+        <stop stop-color="#f4e7d0"/><stop offset=".035" stop-color="#f4e7d0" stop-opacity="0"/>
+        <stop offset=".965" stop-color="#f4e7d0" stop-opacity="0"/><stop offset="1" stop-color="#f4e7d0"/>
+      </linearGradient>
+      <image id="cabinPhoto" href="frames/cream-window.png" width="400" height="711"/>
+    </defs>
+    <g mask="url(#surround)">
+      <rect x="-3000" y="-1000" width="6400" height="3000" fill="#f4e7d0"/>
+      <use href="#cabinPhoto"/><rect width="400" height="711" fill="url(#cabinEdge)"/>
+    </g>
+    <g clip-path="url(#glass)"><g class="shade">
+      <use href="#cabinPhoto" clip-path="url(#glass)"/>
+    </g></g>
+  </svg>
+  <div class="cabin__words"><div><small>You are invited to fly with</small><p class="cabin__names">Dhanuka <em>&amp;</em> Ama</p></div><button id="begin">Begin the journey</button></div>
+</div>
+
+<dialog id="rsvp" aria-labelledby="rsvpTitle"><form><p class="lead">Dhanuka &amp; Ama</p><h2 id="rsvpTitle">Your reply</h2>
+<label>Your name<input required name="guest" autocomplete="name" maxlength="80"></label><label>Attendance<select name="answer"><option>Attending · 1 guest</option><option>Attending · 2 guests</option><option>Unable to attend</option></select></label>
+<p>Share your reply with Dhanuka or Ama.</p><div class="row"><button class="btn">Share reply</button><button type="button" id="close" class="btn btn--plain">Close</button></div><p id="status" role="status"></p></form></dialog>
+<script src="flight.js?v=11"></script></body></html>
