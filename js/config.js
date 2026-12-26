@@ -12,6 +12,6 @@
   rsvp:{whatsapp:''},
   countdown:{title:'Until we say “I do”',done:'Our wedding day'},
   signoff:'With love, the Perera & Jayasinghe families',
-  music:'',
+  music:'assets/music.mp3',
   colours:{first:'#071531',second:'#152949',third:'#f5e6cb',night:'#051129',cream:'#fff3da',ink:'#142343'}
 }

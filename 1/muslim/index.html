@@ -273,6 +273,14 @@ footer{background:#0b5a3a}
 }
 @media(max-width:380px){footer h2{font-size:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cover{transition:none}.petal{display:none}#seal u::after{animation:none}.flock img{animation:none}.rise{opacity:1;transform:none;transition:none}}
+
+/* music */
+#tune{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:5;width:46px;height:46px;padding:0;border:1px solid var(--gold);border-radius:50%;background:var(--paper);box-shadow:0 4px 16px #0003;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+#tune i{width:3px;height:20px;border-radius:3px;background:var(--goldink);transform:scaleY(.25)}
+#tune.on i{animation:tune 1s ease-in-out infinite alternate}#tune i:nth-child(2){animation-delay:-.7s}#tune i:nth-child(3){animation-delay:-.3s}#tune i:nth-child(4){animation-delay:-1.1s}
+#tune:not(.on)::after{content:"";position:absolute;width:26px;height:2px;border-radius:2px;background:var(--goldink);rotate:-45deg}
+@keyframes tune{to{transform:none}}
+@media(prefers-reduced-motion:reduce){#tune.on i{animation:none;transform:scaleY(.7)}}
 </style>
 </head>
 <body class="locked">
@@ -289,6 +297,9 @@ footer{background:#0b5a3a}
     </span>
   </span>
 </button>
+
+<audio id="song" src="../media/muslim/music.mp3?v=1" loop preload="none"></audio>
+<button id="tune" aria-label="Play music"><i></i><i></i><i></i><i></i></button>
 
 <main inert>
 <header id="hero">
@@ -327,7 +338,7 @@ footer{background:#0b5a3a}
     <img class="bow" src="../media/muslim/bow.webp" alt="">
     <h2>With the blessings of Allah</h2>
     <svg class="flourish" viewBox="0 0 210 26" aria-hidden="true"><path d="M6 13C34 13 48 4 64 8s10 13 2 12-4-10 6-10 14 3 20 3M204 13c-28 0-42-9-58-5s-10 13-2 12 4-10-6-10-14 3-20 3"/><path class="f" d="M105 5c3 5 5 6 9 8-4 2-6 3-9 8-3-5-5-6-9-8 4-2 6-3 9-8z"/></svg>
-    <p class="lead">Assalamu alaikum. By the grace of Almighty Allah, we joyfully invite you and your family to the Nikah of our beloved children. Please join us, and remember them in your du’as as they begin their life together.</p>
+    <p class="lead">Assalamu alaikum. By the grace of Almighty Allah, we joyfully invite you and your family to the Nikah of our beloved children.</p>
     <div class="families">
       <div>
         <h3>Mr. and Mrs.<br>Ranjith Fernando</h3>
@@ -426,6 +437,16 @@ footer{background:#0b5a3a}
 const $=s=>document.querySelector(s)
 const cover=$('#cover'),film=$('#door video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches
 let entered=false
+// the song starts with the tap that opens the invitation, and rests while the page is out of sight
+const song=$('#song'),tune=$('#tune')
+const show=()=>{tune.classList.toggle('on',!song.paused);tune.setAttribute('aria-label',song.paused?'Play music':'Pause music')}
+const play=()=>song.play().catch(()=>{})
+song.onplay=song.onpause=show
+tune.onclick=()=>song.paused?play():song.pause()
+let resting=false
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){resting=!song.paused;song.pause()}else if(resting)play()
+})
 const enter=()=>{
   if(entered)return
   entered=true
@@ -443,6 +464,7 @@ const swing=()=>{   // used only if the film cannot play
 }
 let tapped=false
 cover.onclick=()=>{
+  if(song.paused&&!tapped)play()
   if(still||tapped)return enter()
   tapped=true
   film.onplaying=()=>{

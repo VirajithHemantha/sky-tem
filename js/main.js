@@ -77,7 +77,16 @@
 
   if (C.music) {
     const b = $('#music'), a = new Audio(C.music); a.loop = true; b.hidden = false; b.textContent = '▶';
-    b.addEventListener('click', () => { const on = a.paused; on ? a.play() : a.pause(); b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
+    const show = () => { const on = !a.paused; b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); };
+    const play = () => a.play().catch(() => {});
+    a.preload = 'none'; a.addEventListener('play', show); a.addEventListener('pause', show);
+    // browsers allow sound only after a tap or a key, so the first one anywhere starts the song
+    const first = e => { if (b.contains(e.target)) return stop(); a.play().then(stop).catch(() => {}); };
+    const kinds = ['pointerup', 'touchend', 'keydown'], stop = () => kinds.forEach(k => removeEventListener(k, first));
+    kinds.forEach(k => addEventListener(k, first, { passive: true }));
+    b.addEventListener('click', () => { a.paused ? play() : a.pause(); });
+    let resting = false;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { resting = !a.paused; a.pause(); } else if (resting) play(); });
   }
 
   /* ---------- a painted scene: sky, palace, road, lanterns, car ---------- */
