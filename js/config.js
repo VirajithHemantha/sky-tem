@@ -1,5 +1,5 @@
 ﻿window.INVITE = {
-  couple: { one: { first:'Kavindu', family:'Perera' }, two: { first:'Senuli', family:'Jayasinghe' }, joiner:'weds' },
+  couple: { one: { first:'Kavindu', family:'Perera' }, two: { first:'Senuli', family:'Jayasinghe' }, joiner:'&' },
   plate:'SAVE THE DATE',
   wedding:{start:'2027-03-07T18:30:00+05:30',timezone:'Asia/Colombo'},
   blessing:{hosts:'Mahinda & Kumari Perera', parents:'Sunil & Deepika Jayasinghe'},

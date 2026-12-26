@@ -84,13 +84,14 @@
 
   const probe = $('.probe');
   const dpr = () => Math.min(devicePixelRatio || 1, 1.75);
-  const GATE = 180 / 3200;   // how wide the palace gate is, as a share of its picture
 
   class Scene {
-    constructor(el, { road, fog, lantern, car }) {
+    constructor(el, { road, fog, grass, lantern, car, gate, sill }) {
+      this.gate = gate;   // how wide the palace doorway is, as a share of its picture
+      this.sill = sill;   // how far down the picture the doorway meets the road
       this.el = el; this.sky = $('.sky', el); this.palace = $('.palace', el); this.car = $(car, el);
-      this.body = $('.car__body', this.car); this.lamps = $$('.lamp', this.car);
-      this.ground = new Ground($('.ground', el), road, fog);
+      this.body = $('.car__body', this.car); this.doors = $$('.door', el); this.lamps = $$('.lamp', this.car);
+      this.ground = new Ground($('.ground', el), road, fog, grass);
       this.lanterns = [];
       const box = $('.lanterns', el);
       for (let i = 0; i < 9; i++) for (const side of [-1, 1]) {
@@ -108,10 +109,10 @@
       this.cw = car.offsetWidth; this.ch = car.offsetHeight;
       this.Rw = .8 * this.cw * this.zc;                   // half the road, measured at z = 1
       const pw = palace.offsetWidth, ph = palace.offsetHeight || pw / 3;
-      this.zp = 2 * this.Rw / (pw * GATE);                // the depth where the road is as wide as the gate
+      this.zp = 2 * this.Rw / (pw * this.gate);                // the depth where the road is as wide as the gate
       this.yb = this.hz + this.k / this.zp;               // so that is where the palace must stand
-      palace.style.top = (this.yb - ph * .96) + 'px';
-      palace.style.transformOrigin = `50% ${this.hz - (this.yb - ph * .96)}px`;
+      palace.style.top = (this.yb - ph * this.sill) + 'px';
+      palace.style.transformOrigin = `50% ${this.hz - (this.yb - ph * this.sill)}px`;
       this.sky.style.transformOrigin = `50% ${this.hz}px`;
       this.travel = this.zp * .46;                        // how far the camera drives
       const lh = this.ch * this.zc * .86;
@@ -133,6 +134,10 @@
         l.el.style.opacity = clamp((z - .34) / .3);
       }
     }
+    // open: 0 is shut, 1 is wide open. The two golden doors fold back on their hinges
+    openDoors(open) {
+      this.doors.forEach((d, i) => { d.style.transform = `perspective(600px) rotateY(${(i ? -1 : 1) * 84 * open}deg)`; d.style.filter = `brightness(${1 - .4 * open})`; });
+    }
     // z: how far the car is in front of the camera. x: sideways, at z = 1
     putCar(z, x = 0, tilt = 0) {
       const { W, hz, k, cw, ch, zc } = this, s = zc / z;
@@ -141,8 +146,8 @@
     }
   }
 
-  const hero = new Scene($('#hero .scene'), { road: 'assets/Golden%20Lantern%20Garden%20Walkway.png', fog: [.86, .55, .4], lantern: 'assets/lantern-dusk.webp', car: '.car--rear' });
-  const home = new Scene($('#finale .scene'), { road: 'assets/Twilight%20Calla%20Lily%20Lantern%20Walkway.png', fog: [.2, .19, .46], lantern: 'assets/lantern-night.webp', car: '.car--night' });
+  const hero = new Scene($('#hero .scene'), { road: 'assets/road-sunrise.webp', fog: [.96, .68, .46], grass: [.33, .37, .15], gate: 138 / 2581, sill: 934 / 957, lantern: 'assets/lantern-dusk.webp', car: '.car--rear' });
+  const home = new Scene($('#finale .scene'), { road: 'assets/Twilight%20Calla%20Lily%20Lantern%20Walkway.png', fog: [.2, .19, .46], gate: 126 / 2444, sill: 858 / 881, lantern: 'assets/lantern-night.webp', car: '.car--night' });
 
   const flare = $('#hero .flare'), words = $('.hero__words'), cue = $('#cue'), rearCar = $('.car--rear');
   const count = $('#count'), pool = $('.pool');
@@ -159,12 +164,13 @@
     stages.push(o); return o;
   };
 
-  /* Sunset: the camera follows the car up the road, then the car pulls away through the gate. */
+  /* Morning: the camera follows the car up the road, then the car pulls away through the gate. */
   let intro = reduce ? 0 : 1;
   stage($('#hero'), (o, t) => {
     const S = hero, p = o.p, go = clamp(o.speed * 2.6);
     const cam = S.travel * smooth(0, .96, p);
     S.world(cam);
+    S.openDoors(smooth(.5, .8, p));
     S.sky.style.transform = `scale(${1 + .07 * p})`;
     const pull = smooth(.6, .95, p) ** 2.2;
     const z = mix(S.zc * (1 - .42 * intro), S.zp - cam - .35, pull);
@@ -220,6 +226,7 @@
     const S = home, p = o.fixed ?? o.p, e = 1 - (1 - clamp(p / .78)) ** 2.5, go = clamp(o.speed * 2.6);
     const cam = S.travel * .55 * (1 - e);
     S.world(cam);
+    S.openDoors(1 - smooth(.7, 1, e));
     S.sky.style.transform = `scale(${1.05 - .05 * e})`;
     const z = mix(S.zp - cam - .4, S.zc, e);
     S.putCar(z, 0, 0);
@@ -278,7 +285,7 @@
 
   const loaded = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
   Promise.race([
-    Promise.all([loaded('assets/Radiant%20Sunrise%20Over%20Cloudbanks.png'), loaded('assets/Illuminated%20Colombo%20Luxury%20Hotel%20Panorama.png'), loaded('assets/Vintage%20Wedding%20Car%20with%20Romantic%20Couple.png'), hero.ground.loaded, document.fonts?.ready]),
+    Promise.all([loaded('assets/sky-sunrise.webp?v=3'), loaded('assets/palace-sunrise.webp'), loaded('assets/Vintage%20Wedding%20Car%20with%20Romantic%20Couple.png'), hero.ground.loaded, document.fonts?.ready]),
     new Promise(r => setTimeout(r, 6000))
   ]).then(() => {
     measure();

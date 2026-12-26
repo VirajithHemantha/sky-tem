@@ -14,11 +14,11 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/Radiant%20Sunrise%20Over%20Cloudbanks.png">
-<link rel="preload" as="image" href="assets/Illuminated%20Colombo%20Luxury%20Hotel%20Panorama.png">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Barlow+Condensed:wght@600&family=Alegreya:ital,wght@0,500;0,600;1,500;1,600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/sky-sunrise.webp?v=3">
+<link rel="preload" as="image" href="assets/palace-sunrise.webp">
 <link rel="preload" as="image" href="assets/Vintage%20Wedding%20Car%20with%20Romantic%20Couple.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script>history.scrollRestoration = 'manual'; document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');</script>
 </head>
 <body>
@@ -28,13 +28,13 @@
 
 <main>
 
-  <!-- 1. Sunset. The car drives up the road to the palace gate. -->
+  <!-- 1. Morning. The car drives up the road to the palace gate. -->
   <section class="stage stage--drive" id="hero" aria-label="Invitation">
     <div class="pin">
-      <div class="scene" data-time="dusk">
+      <div class="scene" data-time="morning">
         <div class="sky"></div>
         <canvas class="ground" aria-hidden="true"></canvas>
-        <img class="palace" src="assets/Illuminated%20Colombo%20Luxury%20Hotel%20Panorama.png" alt="" decoding="async">
+        <div class="palace"><img src="assets/palace-sunrise.webp" alt="" decoding="async"><img class="door door--l" src="assets/palace-sunrise-door-l.webp" alt=""><img class="door door--r" src="assets/palace-sunrise-door-r.webp" alt=""></div>
         <div class="flare" aria-hidden="true"></div>
         <div class="lanterns" aria-hidden="true"></div>
         <div class="car car--rear" role="img" aria-label="A vintage cream car carrying the bride and groom">
@@ -153,7 +153,7 @@
       <div class="scene" data-time="night">
         <div class="sky"></div>
         <canvas class="ground" aria-hidden="true"></canvas>
-        <img class="palace" src="assets/Colombo%20Lotus%20Tower%20Hotel%20Nightscape.png" alt="" loading="lazy" decoding="async">
+        <div class="palace"><img src="assets/palace-colombo.webp" alt="" loading="lazy" decoding="async"><img class="door door--l" src="assets/palace-door-l.webp" alt="" loading="lazy"><img class="door door--r" src="assets/palace-door-r.webp" alt="" loading="lazy"></div>
         <div class="lanterns" aria-hidden="true"></div>
         <i class="pool" aria-hidden="true"></i>
         <div class="car car--night" role="img" aria-label="The car arriving at night with its headlights on">
@@ -177,13 +177,14 @@
 
 <footer class="foot">
   <p class="script" data-t="signoff"></p>
-  <a href="#hero">Replay the journey &uarr;</a></footer>
+  <a href="#hero">Replay the journey &uarr;</a>
+  <p class="credit">Want a beautiful wedding website like this? Create yours with <a target="_blank" rel="noreferrer" href="https://wa.me/94707819074">invitemint</a></p></footer>
 
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/ground.js"></script>
-<script src="js/main.js"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/ground.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

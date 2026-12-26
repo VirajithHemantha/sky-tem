@@ -1,7 +1,7 @@
 /* Colours come from js/config.js. These are only the fallbacks. */
 :root {
   --first: #20306e; --second: #b92b63; --third: #ebaa2b; --night: #12183f; --cream: #fbefd6; --ink: #33200c;
-  --serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --serif: 'Alegreya', 'Georgia', serif;
   --sans: 'Alegreya Sans', 'Trebuchet MS', sans-serif;
   --plate: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --deva: 'Tiro Devanagari Sanskrit', serif;
@@ -290,3 +290,56 @@ dialog small{display:block;margin-top:10px}
  .hero__to{font-size:14px}
  .hero__name{font-size:min(15vw,7svh)}
 }
+
+/* The Colombo palace: centred on its doorway, with two doors that open for the car */
+.palace{--pw:min(104vw,132vh);width:var(--pw);height:auto;margin-left:calc(var(--pw)/-2);aspect-ratio:2444/881}
+.palace>img:first-child{width:100%;height:100%}
+.door{position:absolute;left:47.422%;top:71.623%;width:2.578%;height:25.766%;max-width:none;transform-origin:0 50%;will-change:transform}
+.door--r{left:50%;transform-origin:100% 50%}
+@media(max-aspect-ratio:1/1){.palace{--pw:min(212vw,99vh)}}
+
+/* Morning: the first drive, in daylight */
+[data-time=morning] .sky{background-image:url(../assets/sky-sunrise.webp?v=3);background-position:15% 15%}
+[data-time=morning] .no-gl{background-image:url(../assets/road-sunrise.webp)}
+[data-time=morning] .palace{--pw:min(104vw,128vh);aspect-ratio:2581/957}
+[data-time=morning] .door{left:47.307%;top:70.324%;width:2.712%;height:27.273%}
+[data-time=morning] .door--r{left:49.981%}
+[data-time=morning] .car__shadow{opacity:.8}
+#hero .sky:after{background:none}
+.hero__words{color:#241046;text-shadow:0 0 10px #fff3e2,0 0 26px #fff3e2}.hero__weds{font-size:clamp(34px,4.6vw,70px);color:#7a2350}@media(max-aspect-ratio:1/1){.hero__weds{font-size:clamp(32px,8.5vw,60px);line-height:.95}}
+.hero__name{-webkit-text-stroke:.016em #241046}
+.cue{color:#14295c;font-weight:500;text-shadow:0 0 6px #fffaf0,0 0 14px #fffaf0,0 0 22px #fffaf0}
+.cue i{background:linear-gradient(#14295c,transparent)}
+@media(max-aspect-ratio:1/1){[data-time=morning] .palace{--pw:min(204vw,91vh)}}
+@media(min-width:600px) and (max-aspect-ratio:1/1){.hero__words{padding-top:4.5vh}.hero__name{font-size:min(14vw,6.8svh)}.hero__weds{font-size:min(8vw,4.4svh)}}
+@media(min-aspect-ratio:1/1){.hero__weds{margin:0 .12em}}
+
+/* Sections after the first drive: plain morning colours, no pictures (RSVP keeps its night sky) */
+#blessing,.save,#route .pin,#meet{--gold:#8a4b2a;color:#241046}
+#blessing{background:linear-gradient(#f9dcc8,#fdf0e4)}
+.save{background:linear-gradient(#fdf0e4,#eadcee)}
+#route .pin{background:linear-gradient(#f5e6cb,#f7d9c8)}
+#route .kerb{background:#6b4560}
+#meet{background:linear-gradient(#f3e4f0,#fdf0e4);justify-content:center;min-height:0;padding:clamp(80px,13vh,140px) 6%}
+#meet>div{width:100%;max-width:680px}
+#meet .signature{color:#7a2350;text-shadow:none}
+.save .timer b{color:#7a2350}
+.save .timer span+span{border-color:#8a4b2a55}
+.save .pill,#route .pill{background:#7a2350;border-color:#7a2350;color:#fff6e7}
+.save .pill:hover,#route .pill:hover{background:#5c173b}
+
+/* Readable type: an even-stroke serif with real weight, and deeper small text */
+:root{--copper:#7d4522}
+body{font-weight:500;font-variant-numeric:lining-nums}
+.letter h2,.save h2,.schedule h2,#meet h2,.route__words h2,.rsvp__words h2,dialog h2{font-weight:600;letter-spacing:-.01em}
+.hero__names,.count__title,.count__clock b,.timer b,#events h3,#events time,summary{font-weight:600}
+.hero__name{-webkit-text-stroke:0}
+.hero__to,.hosts,.signature,.script,.letter em{font-weight:500}
+.eyebrow,.pill,.timer small,.count__clock small,.foot a{font-weight:700}
+.eyebrow{font-size:14px;letter-spacing:.15em}
+.timer small,.count__clock small{font-size:13px;letter-spacing:.12em;opacity:1}
+@media(max-width:760px){.eyebrow{font-size:13px}#events{font-size:17px}}
+.foot .credit{margin-top:22px;padding:0 20px;font-size:15px;line-height:1.6;letter-spacing:.03em;color:#f0cf8e}
+.foot .credit a{font:inherit;font-weight:700;letter-spacing:inherit;text-transform:none;color:#fff;text-decoration:underline;text-underline-offset:.2em}
+.foot .credit a:hover{color:#f0cf8e}
+.timer b,.timer small,.eyebrow,#events time,#events h3,.count__clock b{font-variant-numeric:lining-nums tabular-nums}
